@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,37 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+        <span id="errorText"></span>
+        <button id="errorDismiss" class="error-dismiss" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
     <div class="layout">
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h1>feedparse</h1>
-                <button id="addFeedBtn" class="btn-sm">+ add feed</button>
+                <div class="header-tools">
+                    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+                        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="lang-btn" data-lang="uk" aria-pressed="false">UK</button>
+                    </div>
+                    <button id="themeToggle" class="theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
+                        <span class="theme-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
             </div>
+            <button id="addFeedBtn" class="btn-add" type="button" data-i18n="addFeed">+ add feed</button>
             <div class="filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="unread">Unread</button>
-                <button class="filter-btn" data-filter="starred">Starred</button>
+                <button class="filter-btn active" type="button" data-filter="all" data-i18n="filterAll">All</button>
+                <button class="filter-btn" type="button" data-filter="unread" data-i18n="filterUnread">Unread</button>
+                <button class="filter-btn" type="button" data-filter="starred" data-i18n="filterStarred">Starred</button>
             </div>
             <div id="feedList" class="feed-list"></div>
-            <button id="refreshBtn" class="btn-refresh">refresh feeds</button>
+            <button id="refreshBtn" class="btn-refresh" type="button" data-i18n="refreshFeeds">refresh feeds</button>
         </aside>
 
         <main class="content">
@@ -28,10 +46,10 @@
 
         <div id="reader" class="reader hidden">
             <div class="reader-header">
-                <button id="closeReader" class="btn-sm">back</button>
+                <button id="closeReader" class="btn-sm" type="button" data-i18n="back">back</button>
                 <div class="reader-actions">
-                    <button id="starBtn" class="btn-sm">star</button>
-                    <a id="openLink" href="#" target="_blank" class="btn-sm">open</a>
+                    <button id="starBtn" class="btn-sm" type="button">star</button>
+                    <a id="openLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-sm" data-i18n="open">open</a>
                 </div>
             </div>
             <article id="readerContent"></article>
@@ -39,14 +57,14 @@
     </div>
 
     <div id="addModal" class="modal hidden">
-        <div class="modal-box">
-            <h3>Add RSS Feed</h3>
-            <input type="url" id="feedUrl" placeholder="https://example.com/feed.xml">
+        <form id="addFeedForm" class="modal-box">
+            <h3 data-i18n="addModalTitle">Add RSS Feed</h3>
+            <input type="url" id="feedUrl" placeholder="https://example.com/feed.xml" required>
             <div class="modal-actions">
-                <button id="modalCancel" class="btn-sm">cancel</button>
-                <button id="modalAdd" class="btn-primary">add</button>
+                <button id="modalCancel" class="btn-sm" type="button" data-i18n="cancel">cancel</button>
+                <button id="modalAdd" class="btn-primary" type="submit" data-i18n="add">add</button>
             </div>
-        </div>
+        </form>
     </div>
 
     <script src="/static/app.js"></script>
