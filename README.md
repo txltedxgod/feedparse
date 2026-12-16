@@ -1,5 +1,7 @@
 # feedparse
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Minimalist self-hosted RSS feed aggregator and reader with background fetching.
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
