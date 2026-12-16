@@ -5,6 +5,8 @@ services:
     build: .
     ports:
       - "8000:8000"
+    environment:
+      FEEDPARSE_DATABASE_URL: sqlite+aiosqlite:////app/data/feedparse.db
     volumes:
       - ./data:/app/data
     restart: unless-stopped
