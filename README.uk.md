@@ -2,7 +2,7 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-Minimal RSS feed aggregator with a clean reading UI
+Мінімалістичний RSS-агрегатор зі зручним інтерфейсом для читання.
 
 ## Швидкий старт
 
@@ -10,9 +10,11 @@ Minimal RSS feed aggregator with a clean reading UI
 docker compose up --build
 ```
 
+## Тести
+
 ```bash
-pip install -r requirements.txt
-pytest
+pip install -r requirements.txt pytest httpx
+pytest -q
 ```
 
 ## Ліцензія
