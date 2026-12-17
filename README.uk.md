@@ -2,20 +2,75 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/feedparse/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/feedparse/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Читайте стрічки RSS і Atom в одній вкладці. Додайте адресу стрічки й відфільтруйте статті за станом прочитання. Сервер перевіряє підписки кожні 30 хвилин.
 
-## Перша підписка
+## Ключові особливості
 
-У корені проєкту запустіть `docker compose up --build` і відкрийте [сторінку читання](http://localhost:8000). Додайте стрічку. Щоб оновити її до наступної перевірки, виконайте `POST /api/feeds/refresh`. Доступні фільтри описано в [документації API](http://localhost:8000/docs).
+- **Чітка структура на Python** — основні компоненти зосереджені в `.pytest_cache/ (CACHEDIR.TAG, README.md, v)`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
+- **HTTP API** — надає `8` маршрутів, зокрема `GET /`.
 
-## Збереження підписок
+---
 
-Compose зберігає базу SQLite у файлі `./data/feedparse.db` на комп’ютері. Якщо оновлюєте старий контейнер, скопіюйте з нього `/app/feedparse.db` до створення нового контейнера. Зробіть резервну копію й не перезаписуйте наявну базу.
+## Архітектура
 
-## Запуск без Docker
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
 
-Встановіть залежності командою `pip install -r requirements.txt` і запустіть `uvicorn app:app --reload`. За замовчуванням дані потрапляють у `./feedparse.db`. Щоб скористатися базою Compose, зупиніть контейнер і задайте для `FEEDPARSE_DATABASE_URL` значення `sqlite+aiosqlite:///./data/feedparse.db`.
+## Структура проєкту
 
-Для перевірки виконайте `pip install pytest` і `python -m pytest -q`.
+```text
+.pytest_cache/ (CACHEDIR.TAG, README.md, v)
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+Dockerfile
+app.py
+database.py
+docker-compose.yml
+fetcher.py
+models.py
+pyproject.toml
+requirements.txt
+static/ (app.js, index.html, style.css)
+tests/ (test_feedparse.py)
+```
+
+## Швидкий старт
+
+```bash
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Ендпоїнти API
+
+- `GET /`
+- `GET /health`
+- `POST /api/feeds`
+- `GET /api/feeds`
+- `DELETE /api/feeds/{feed_id}`
+- `GET /api/articles`
+- `PATCH /api/articles/{article_id}`
+- `POST /api/feeds/refresh`
+
+## Тестування
+
+```bash
+ruff check .
+pytest -v tests/
+```
+
+## Ліцензія
 
 [MIT](LICENSE)

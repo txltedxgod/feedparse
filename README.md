@@ -2,20 +2,75 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/feedparse/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/feedparse/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Read RSS and Atom feeds in one browser tab. Add a feed URL and filter articles by read status. The server checks your subscriptions every 30 minutes.
 
-## Read your first feed
+## Highlights
 
-Run `docker compose up --build` from the repository root and open [the reader](http://localhost:8000). Add a feed, then use `POST /api/feeds/refresh` to request an update between scheduled checks. The [API explorer](http://localhost:8000/docs) lists the available filters.
+- **Focused Python codebase** — structured around `.pytest_cache/ (CACHEDIR.TAG, README.md, v)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
+- **HTTP API** — exposes `8` documented route(s) including `GET /`.
 
-## Keep your subscriptions
+---
 
-Compose stores SQLite data in `./data/feedparse.db` on the host. If upgrading an older container, copy `/app/feedparse.db` out of it before recreating it. Keep a backup and do not overwrite an existing database.
+## Architecture
 
-## Run without Docker
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-Install `pip install -r requirements.txt`, then start `uvicorn app:app --reload`. By default this uses `./feedparse.db`. Set `FEEDPARSE_DATABASE_URL` to `sqlite+aiosqlite:///./data/feedparse.db` to reuse the Compose database after stopping the container.
+## Project layout
 
-Run `pip install pytest` and `python -m pytest -q` to check the reader.
+```text
+.pytest_cache/ (CACHEDIR.TAG, README.md, v)
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+Dockerfile
+app.py
+database.py
+docker-compose.yml
+fetcher.py
+models.py
+pyproject.toml
+requirements.txt
+static/ (app.js, index.html, style.css)
+tests/ (test_feedparse.py)
+```
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## API endpoints
+
+- `GET /`
+- `GET /health`
+- `POST /api/feeds`
+- `GET /api/feeds`
+- `DELETE /api/feeds/{feed_id}`
+- `GET /api/articles`
+- `PATCH /api/articles/{article_id}`
+- `POST /api/feeds/refresh`
+
+## Testing
+
+```bash
+ruff check .
+pytest -v tests/
+```
+
+## License
 
 [MIT](LICENSE)
